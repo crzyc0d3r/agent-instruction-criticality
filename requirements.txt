@@ -1,0 +1,2 @@
+# No third-party dependencies -- Python 3.10+ standard library only.
+# (Live mode uses urllib from the stdlib for the OpenAI-compatible API.)
