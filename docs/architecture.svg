@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="801" height="1114" viewBox="0 0 801 1114" role="img" aria-labelledby="title description">
+  <title id="title">Priority levels for agent instructions · Architecture and data flow</title>
+  <desc id="description">User message → Guideline matcher criticality.py. Guidelines LOW / MEDIUM / HIGH → Guideline matcher criticality.py. Guideline matcher criticality.py → ARQ prompt builder arq.py. ARQ prompt builder arq.py → LLM backend MockLLM or OpenAIChatLLM. LLM backend MockLLM or OpenAIChatLLM → Parse checkpoints + response arq.py. Parse checkpoints + response arq.py → Verify per level agent.py. Verify per level agent.py → Add MUST-FIX regenerate (HIGH/MEDIUM violated (budget left)). Add MUST-FIX regenerate → ARQ prompt builder arq.py. Verify per level agent.py → Safe templated fallback (HIGH violated (budget exhausted)). Verify per level agent.py → Final response + TurnTrace (OK / only LOW or warned MEDIUM). Safe templated fallback → Final response + TurnTrace.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+  </defs>
+  <rect x="1" y="1" width="799" height="1112" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M378.7,72.37 C392.69,85.1 408.9,99.85 423.99,113.58" class="edge-bg"/><path d="M378.7,72.37 C392.69,85.1 408.9,99.85 423.99,113.58" class="edge"/><polygon class="arrow" points="426.11,110.63 431.3,120.23 421.26,115.97"/></g>
+    <g class="gray"><path d="M567.01,76.27 C554.24,87.89 540,100.85 526.6,113.04" class="edge-bg"/><path d="M567.01,76.27 C554.24,87.89 540,100.85 526.6,113.04" class="edge"/><polygon class="arrow" points="529.04,115.69 518.99,119.96 524.19,110.36"/></g>
+    <g class="gray"><path d="M475,199.28 C475,209.51 475,220.79 475,231.67" class="edge-bg"/><path d="M475,199.28 C475,209.51 475,220.79 475,231.67" class="edge"/><polygon class="arrow" points="478.61,231.38 475,241.68 471.4,231.38"/></g>
+    <g class="gray"><path d="M451.94,322.25 C445.33,332.93 437.95,344.86 430.7,356.57" class="edge-bg"/><path d="M451.94,322.25 C445.33,332.93 437.95,344.86 430.7,356.57" class="edge"/><polygon class="arrow" points="433.79,358.42 425.31,365.28 427.66,354.63"/></g>
+    <g class="gray"><path d="M385.55,468.24 C383.96,478.68 382.25,489.85 380.59,500.73" class="edge-bg"/><path d="M385.55,468.24 C383.96,478.68 382.25,489.85 380.59,500.73" class="edge"/><polygon class="arrow" points="384.15,501.26 379.04,510.9 377.03,500.17"/></g>
+    <g class="gray"><path d="M354,614.45 C350.26,625.23 346.29,636.67 342.53,647.51" class="edge-bg"/><path d="M354,614.45 C350.26,625.23 346.29,636.67 342.53,647.51" class="edge"/><polygon class="arrow" points="345.98,648.56 339.19,657.11 339.17,646.2"/></g>
+    <g class="gray"><path d="M333.04,737.21 C341.71,768.78 358.57,813.09 389,839.99 390.74,841.53 424.57,852.38 463.22,864.43" class="edge-bg"/><path d="M333.04,737.21 C341.71,768.78 358.57,813.09 389,839.99 390.74,841.53 424.57,852.38 463.22,864.43" class="edge"/><polygon class="arrow" points="464.23,860.97 472.99,867.47 462.09,867.85"/></g>
+    <g class="gray"><path d="M572.7,862.52 C566.51,822.42 558,756.9 558,699.99 558,417.49 558,417.49 558,417.49 558,386.47 541.46,356.73 523.14,333.32" class="edge-bg"/><path d="M572.7,862.52 C566.51,822.42 558,756.9 558,699.99 558,417.49 558,417.49 558,417.49 558,386.47 541.46,356.73 523.14,333.32" class="edge"/><polygon class="arrow" points="520.37,335.62 516.58,325.39 525.92,331.03"/></g>
+    <g class="gray"><path d="M221.64,712.69 C163.74,722.17 99.68,737.41 82,759.99 62.42,784.99 68.18,820.37 78.7,849.31" class="edge-bg"/><path d="M221.64,712.69 C163.74,722.17 99.68,737.41 82,759.99 62.42,784.99 68.18,820.37 78.7,849.31" class="edge"/><polygon class="arrow" points="82.03,847.95 82.51,858.85 75.34,850.62"/></g>
+    <g class="green"><path d="M311,737.36 C289.22,795.5 247.2,907.68 222.8,972.82" class="edge-bg"/><path d="M311,737.36 C289.22,795.5 247.2,907.68 222.8,972.82" class="edge"/><polygon class="arrow" points="226.24,973.9 219.25,982.28 219.49,971.37"/></g>
+    <g class="gray"><path d="M134.82,939.29 C144.13,950.56 154.5,963.1 164.3,974.96" class="edge-bg"/><path d="M134.82,939.29 C144.13,950.56 154.5,963.1 164.3,974.96" class="edge"/><polygon class="arrow" points="166.82,972.35 170.6,982.59 161.26,976.94"/></g>
+    <g class="ink"><rect class="node" x="244" y="4" width="196" height="68" rx="14"/><circle class="well" cx="275" cy="38" r="20"/><use xlink:href="#i-doc" transform="translate(261.8,24.8) scale(.55)"/><text x="363" y="44" class="main">User message</text></g>
+    <g class="blue"><rect class="node" x="357.5" y="122.99" width="235" height="76" rx="14"/><circle class="well" cx="388.5" cy="160.99" r="20"/><use xlink:href="#i-code" transform="translate(375.3,147.79) scale(.55)"/><text x="496" y="155.49" class="main">Guideline matcher</text><text x="496" y="178.49" class="sub">criticality.py</text></g>
+    <g class="ink"><rect class="node" x="467.5" y="0" width="281" height="76" rx="14"/><circle class="well" cx="498.5" cy="38" r="20"/><use xlink:href="#i-db" transform="translate(485.3,24.8) scale(.55)"/><text x="629" y="32.5" class="main">Guidelines</text><text x="629" y="55.5" class="sub">LOW / MEDIUM / HIGH</text></g>
+    <g class="blue"><rect class="node" x="348.5" y="245.99" width="253" height="76" rx="14"/><circle class="well" cx="379.5" cy="283.99" r="20"/><use xlink:href="#i-code" transform="translate(366.3,270.79) scale(.55)"/><text x="496" y="278.49" class="main">ARQ prompt builder</text><text x="496" y="301.49" class="sub">arq.py</text></g>
+    <g class="violet"><rect class="node" x="283.5" y="368.99" width="219" height="99" rx="14"/><circle class="well" cx="314.5" cy="418.49" r="20"/><use xlink:href="#i-chip" transform="translate(301.3,405.29) scale(.55)"/><text x="414" y="401.49" class="main">LLM backend</text><text x="414" y="424.49" class="sub">MockLLM or</text><text x="414" y="447.49" class="sub">OpenAIChatLLM</text></g>
+    <g class="blue"><rect class="node" x="246" y="514.99" width="250" height="99" rx="14"/><circle class="well" cx="277" cy="564.49" r="20"/><use xlink:href="#i-filter" transform="translate(263.8,551.29) scale(.55)"/><text x="392" y="547.49" class="main">Parse checkpoints +</text><text x="392" y="570.49" class="main">response</text><text x="392" y="593.49" class="sub">arq.py</text></g>
+    <g class="amber"><rect class="node" x="222" y="660.99" width="206" height="76" rx="14"/><circle class="well" cx="253" cy="698.99" r="20"/><use xlink:href="#i-split" transform="translate(239.8,685.79) scale(.55)"/><text x="346" y="693.49" class="main">Verify per level</text><text x="346" y="716.49" class="sub">agent.py</text></g>
+    <g class="green"><rect class="node" x="477" y="863" width="204" height="76" rx="14"/><circle class="well" cx="508" cy="901" r="20"/><use xlink:href="#i-pen" transform="translate(494.8,887.8) scale(.55)"/><text x="600" y="895.5" class="main">Add MUST-FIX</text><text x="600" y="918.5" class="sub">regenerate</text></g>
+    <g class="blue"><rect class="node" x="0" y="863" width="208" height="76" rx="14"/><circle class="well" cx="31" cy="901" r="20"/><use xlink:href="#i-list" transform="translate(17.8,887.8) scale(.55)"/><text x="125" y="895.5" class="main">Safe templated</text><text x="125" y="918.5" class="sub">fallback</text></g>
+    <g class="ink"><rect class="node" x="104" y="986" width="200" height="76" rx="14"/><circle class="well" cx="135" cy="1024" r="20"/><use xlink:href="#i-bars" transform="translate(121.8,1010.8) scale(.55)"/><text x="225" y="1018.5" class="main">Final response</text><text x="225" y="1041.5" class="sub">+ TurnTrace</text></g>
+    <g class="gray"><rect class="pill" x="393" y="763.99" width="141" height="72" rx="10"/><text x="463.5" y="784.59" class="badge">HIGH/MEDIUM</text><text x="463.5" y="805.59" class="badge">violated</text><text x="463.5" y="826.59" class="badge">(budget left)</text></g>
+    <g class="gray"><rect class="pill" x="86" y="774.49" width="173" height="51" rx="10"/><text x="172.5" y="795.09" class="badge">HIGH violated</text><text x="172.5" y="816.09" class="badge">(budget exhausted)</text></g>
+    <g class="green"><rect class="pill" x="266.48" y="875.5" width="159" height="51" rx="10"/><text x="345.98" y="896.1" class="badge">OK / only LOW or</text><text x="345.98" y="917.1" class="badge">warned MEDIUM</text></g>
+  </g>
+</svg>
