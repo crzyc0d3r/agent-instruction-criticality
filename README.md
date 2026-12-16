@@ -1,4 +1,4 @@
-# agent-instruction-criticality
+# Priority levels for agent instructions
 
 A small, fully offline lab that demonstrates **criticality levels for agent
 instructions**: annotate each behavioral guideline with `LOW`, `MEDIUM`, or
@@ -41,28 +41,16 @@ catch `HIGH` violations and repair them while letting `LOW` suggestions slip.
 
 | File | Responsibility |
 | --- | --- |
-| `criticality.py` | Data model: `Criticality` enum, `Guideline` dataclass, offline trigger matching and compliance checking |
-| `arq.py` | Builds Attentive Reasoning Query prompts (structured checkpoints per guideline), parses model JSON output, builds the safe fallback response |
-| `llm.py` | Backends: `MockLLM` (offline, deterministic, tunable per-level obedience — the default) and `OpenAIChatLLM` (optional live mode via `OPENAI_API_KEY`) |
-| `agent.py` | Orchestration: match active guidelines, generate via ARQ, verify per level, run the repair loop, apply the fallback; records a full `TurnTrace` |
-| `demo.py` | Runnable scenario: a support agent with one `HIGH`, one `MEDIUM`, and two `LOW` guidelines processing four customer messages, printing full traces |
-| `test_agent.py` | Unit tests: `HIGH` always satisfied, disobedient models get repaired, `LOW` violations never trigger retries, `MEDIUM` degrades to warnings |
+| [`criticality.py`](criticality.py) | Data model: `Criticality` enum, `Guideline` dataclass, offline trigger matching and compliance checking |
+| [`arq.py`](arq.py) | Builds Attentive Reasoning Query prompts (structured checkpoints per guideline), parses model JSON output, builds the safe fallback response |
+| [`llm.py`](llm.py) | Backends: `MockLLM` (offline, deterministic, tunable per-level obedience — the default) and `OpenAIChatLLM` (optional live mode via `OPENAI_API_KEY`) |
+| [`agent.py`](agent.py) | Orchestration: match active guidelines, generate via ARQ, verify per level, run the repair loop, apply the fallback; records a full `TurnTrace` |
+| [`demo.py`](demo.py) | Runnable scenario: a support agent with one `HIGH`, one `MEDIUM`, and two `LOW` guidelines processing four customer messages, printing full traces |
+| [`test_agent.py`](test_agent.py) | Unit tests: `HIGH` always satisfied, disobedient models get repaired, `LOW` violations never trigger retries, `MEDIUM` degrades to warnings |
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    U[User message] --> M[Guideline matcher\ncriticality.py]
-    G[(Guidelines\nLOW / MEDIUM / HIGH)] --> M
-    M --> P[ARQ prompt builder\narq.py]
-    P --> L[LLM backend\nMockLLM or OpenAIChatLLM]
-    L --> O[Parse checkpoints + response\narq.py]
-    O --> V{Verify per level\nagent.py}
-    V -- "HIGH/MEDIUM violated\n(budget left)" --> R[Add MUST-FIX\nregenerate] --> P
-    V -- "HIGH violated\n(budget exhausted)" --> F[Safe templated\nfallback]
-    V -- "OK / only LOW or\nwarned MEDIUM" --> A[Final response\n+ TurnTrace]
-    F --> A
-```
+![Priority levels for agent instructions · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
